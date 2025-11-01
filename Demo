@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dolobkeen Cyber — Safety Demo</title>
+  <style>
+    /* Neon / cyber look */
+    :root{
+      --bg:#020007;
+      --neon:#9b59ff;
+      --muted:#bdb6c8;
+      --card: rgba(155,89,255,0.06);
+      --glass: rgba(255,255,255,0.03);
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{
+      background: radial-gradient(circle at 10% 10%, rgba(155,89,255,0.06), transparent 10%),
+                  radial-gradient(circle at 90% 90%, rgba(0,200,255,0.02), transparent 10%),
+                  var(--bg);
+      color:var(--muted);
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+
+    .wrap{
+      width:760px;
+      max-width:95%;
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(155,89,255,0.15);
+    }
+
+    h1{
+      margin:0 0 8px 0;
+      font-size:48px;
+      letter-spacing:2px;
+      color:var(--neon);
+      text-shadow: 0 0 18px rgba(155,89,255,0.22);
+      font-weight:800;
+    }
+    .subtitle{color:var(--muted);margin-bottom:20px;font-size:14px}
+
+    .card{
+      border-radius:12px;
+      padding:18px;
+      background:var(--glass);
+      border:1px solid rgba(155,89,255,0.08);
+    }
+
+    label{display:block;font-weight:700;margin-bottom:8px;color:#e6dcff}
+    input[type="text"], textarea{
+      width:100%;
+      padding:14px;
+      border-radius:10px;
+      border:1px solid rgba(155,89,255,0.12);
+      background: rgba(0,0,0,0.35);
+      color: #fff;
+      font-size:14px;
+      box-sizing:border-box;
+      outline:none;
+    }
+    textarea{min-height:110px;resize:vertical}
+
+    .row{display:flex;gap:12px;margin-top:14px;align-items:center}
+    .btn{
+      background:linear-gradient(90deg,var(--neon), #6b3bd8);
+      color:white;padding:12px 20px;border-radius:10px;border:none;font-weight:700;
+      cursor:pointer;box-shadow:0 6px 18px rgba(155,89,255,0.16);
+    }
+    .btn.secondary{
+      background:transparent;border:1px solid rgba(155,89,255,0.12);color:var(--muted);
+    }
+
+    .warning{
+      margin-top:14px;padding:12px;border-radius:10px;background:rgba(255,40,40,0.06);
+      color:#ffdede;border:1px solid rgba(255,40,40,0.12);
+    }
+
+    .result{
+      margin-top:14px;padding:14px;border-radius:10px;background:rgba(155,89,255,0.06);
+      color:#efe8ff;border:1px solid rgba(155,89,255,0.12);
+    }
+
+    .small{font-size:12px;color:#cfc7da}
+    footer{margin-top:18px;font-size:12px;color:#bfb2d9}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>DOLOBKEEN CYBER</h1>
+    <div class="subtitle">Security awareness demo — simulated cookie form (educational only)</div>
+
+    <div class="card" role="region" aria-label="Simulation panel">
+      <form id="demoForm" autocomplete="off">
+        <label for="cookie">.ROBLOSECURITY (simulated)</label>
+        <input id="cookie" name="cookie" type="text" placeholder="Copy a simulated cookie here — do NOT enter real credentials" />
+
+        <div class="warning" id="alwaysWarn">
+          <strong>Important — this is a simulation.</strong>
+          <div class="small">Do not enter real cookies, passwords, or other sensitive data. This page will not send or store any user input.</div>
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn">Submit</button>
+          <button type="button" id="explainBtn" class="btn secondary">Explain attack</button>
+        </div>
+
+        <div id="feedback" class="result" style="display:none;"></div>
+      </form>
+
+      <div id="details" style="display:none;margin-top:12px">
+        <h3 style="color:var(--neon);margin:8px 0;">How these scams work</h3>
+        <p class="small">Scam pages trick users into pasting cookies or credentials. If an attacker obtains your .ROBLOSECURITY cookie they can log into your account without the password. <strong>Never share cookies, tokens, or passwords.</strong></p>
+        <ul class="small">
+          <li>Signs of phishing: unusual domain, urgent language, requests for cookies or passwords.</li>
+          <li>Protect yourself: enable 2FA, never paste cookies, verify official domains.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>This page is a <em>harmless demo</em> and does not store or transmit data. Use it to educate players about scams.</footer>
+  </div>
+
+  <script>
+    // IMPORTANT: This demo intentionally never sends data anywhere.
+    // All logic is local only and purely educational.
+
+    const form = document.getElementById('demoForm');
+    const cookieInput = document.getElementById('cookie');
+    const feedback = document.getElementById('feedback');
+    const details = document.getElementById('details');
+    const explainBtn = document.getElementById('explainBtn');
+
+    explainBtn.addEventListener('click', () => {
+      details.style.display = details.style.display === 'none' ? 'block' : 'none';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = cookieInput.value.trim();
+
+      // Very intentionally: do NOT process or store real cookies.
+      // We only simulate detection based on pattern length.
+      if (!raw) {
+        feedback.style.display='block';
+        feedback.innerHTML = '<strong>Nothing submitted.</strong> Try pasting a fake cookie (e.g. 50+ chars) to see the demo.';
+        return;
+      }
+
+      // Heuristic: .ROBLOSECURITY cookies are long; this is only for UX.
+      if (raw.length < 30) {
+        feedback.style.display='block';
+        feedback.innerHTML = '<strong>Input looks too short to be a cookie.</strong> This demo does <em>not</em> accept real credentials.';
+        return;
+      }
+
+      // Masked display (never log or send)
+      const masked = raw.slice(0,6) + '…' + raw.slice(-6);
+      feedback.style.display='block';
+      feedback.innerHTML = `
+        <strong>Simulation result</strong>
+        <div class="small" style="margin-top:6px">
+          You pasted a simulated cookie: <code>${masked}</code>.<br/>
+          <strong>Warning:</strong> If this were a real cookie and you pasted it into a malicious site, an attacker could hijack your account. Do not share real cookies.
+        </div>
+      `;
+      // Clear input for safety
+      cookieInput.value = '';
+    });
+  </script>
+</body>
+</html>
